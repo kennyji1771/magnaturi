@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>MagNaturi · Bio-resonancia virtual Sattvica</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./favicon-naturi.png">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #2E7D5E;
+            --verde-claro: #5BA88A;
+            --durazno: #E88A62;
+            --dorado: #C9A87C;
+            --fondo: #F5F2EB;
+            --gris-verde: #5A6A5A;
+            --blanco: #FFFFFF;
+            --gris-oscuro: #1E2A2A;
+        }
+
+        [data-theme="dark"] {
+            --fondo: #0D1414;
+            --gris-oscuro: #E8EDED;
+            --blanco: #1A2626;
+            --gris-verde: #A0B0A0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--fondo);
+            color: var(--gris-oscuro);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .app-container {
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px;
+            position: relative;
+        }
+
+        .header-app {
+            background: linear-gradient(145deg, var(--verde), #1f4a36);
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-app img.logo {
+            height: 48px;
+            width: auto;
+            background: rgba(255,255,255,0.9);
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .header-app .brand-title {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1.2;
+            text-align: right;
+        }
+
+        .header-app .brand-subtitle {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .hero-banner {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+            background: var(--blanco);
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            color: #fff;
+            padding: 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .card-step {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .card-step.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--verde);
+            color: #fff;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .step-title { font-weight: 700; font-size: 1.2rem; }
+        .step-subtitle { font-size: 0.8rem; color: var(--gris-verde); }
+
+        .form-label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--gris-verde);
+            margin-bottom: 4px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 14px;
+            border: 1.5px solid #e0e0e0;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            background: #fefefe;
+            transition: border 0.2s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--durazno);
+            box-shadow: 0 0 0 3px rgba(232, 138, 98, 0.2);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--verde);
+            border-color: var(--verde);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--verde);
+            color: var(--verde);
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-weight: 500;
+        }
+
+        .btn-outline:hover {
+            background: var(--verde);
+            color: #fff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--durazno), #d97a52);
+            border: none;
+            border-radius: 40px;
+            padding: 10px 28px;
+            font-weight: 600;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(232, 138, 98, 0.3);
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: scale(0.98);
+            box-shadow: 0 6px 16px rgba(232, 138, 98, 0.4);
+        }
+
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 30px;
+            height: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(to right, var(--verde), var(--durazno));
+            height: 100%;
+            width: 20%;
+            transition: width 0.4s ease;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .lab-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid #dee2e6;
+        }
+
+        .lab-item .form-control {
+            margin-top: 6px;
+            padding: 8px 12px;
+        }
+
+        .lab-item label {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .no-data-check {
+            margin-top: 8px;
+            font-size: 0.8rem;
+        }
+
+        .result-card {
+            background: var(--blanco);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .result-card.active { display: block; }
+
+        .result-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .result-icon {
+            font-size: 2.5rem;
+            color: var(--durazno);
+        }
+
+        .result-title { font-size: 1.4rem; font-weight: 700; }
+        .result-subtitle { font-size: 0.85rem; color: var(--gris-verde); }
+
+        .alert-item {
+            background: #fff3e0;
+            border-left: 4px solid var(--durazno);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .alert-item .org { font-weight: 700; color: var(--durazno); }
+        .alert-item .val { font-size: 0.85rem; color: #555; }
+
+        .cta-container {
+            margin-top: 20px;
+            border-top: 2px solid var(--verde);
+            padding-top: 16px;
+        }
+
+        .cta-container h4 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--verde);
+        }
+
+        .cta-container p {
+            font-size: 0.9rem;
+            color: var(--gris-verde);
+            margin-bottom: 16px;
+        }
+
+        .btn-suscripcion {
+            background: linear-gradient(135deg, var(--verde), #1f4a36);
+            border-radius: 40px;
+            padding: 12px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .btn-suscripcion:hover {
+            background: #1f4a36;
+            color: #fff;
+        }
+
+        .btn-libro {
+            background: linear-gradient(135deg, var(--durazno), #d97a52);
+            border-radius: 40px;
+            padding: 12px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .btn-libro:hover {
+            background: #d97a52;
+            color: #fff;
+        }
+
+        .btn-cursos {
+            background: transparent;
+            border: 2px solid var(--durazno);
+            color: var(--durazno);
+            border-radius: 40px;
+            padding: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-cursos:hover {
+            background: var(--durazno);
+            color: #fff;
+        }
+
+        .btn-restart {
+            background: var(--verde);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 24px;
+            width: 100%;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        .btn-restart:hover {
+            background: #1f4a36;
+        }
+
+        [data-theme="dark"] .card-step,
+        [data-theme="dark"] .result-card {
+            background: #1A2626;
+            border-color: #2d4a3c;
+        }
+
+        [data-theme="dark"] .form-control,
+        [data-theme="dark"] .form-select {
+            background: #0D1414;
+            color: #E8EDED;
+            border-color: #3a5e4c;
+        }
+
+        [data-theme="dark"] .lab-item {
+            background: #1e2f28;
+            border-color: #2d4a3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <div class="header-app">
+            <img src="./logo-maturi-01.png" alt="Logo MagNaturi" class="logo">
+            <div class="brand-title">
+                MagNaturi
+                <div class="brand-subtitle">Bio-resonancia virtual Sattvica</div>
+            </div>
+        </div>
+
+        <!-- BANNER -->
+        <div class="hero-banner">
+            <img src="./arte-naturi 001.png" alt="Arte Naturi">
+            <div class="hero-overlay">Tu bienestar, en armonía con la naturaleza</div>
+        </div>
+
+        <!-- PROGRESO -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- ETAPA 1 -->
+        <div class="card-step active" id="step1">
+            <div class="step-header">
+                <div class="step-icon"><i class="bi bi-person"></i></div>
+                <div>
+                    <div class="step-title">Perfil Básico</div>
+                    <div class="step-subtitle">Cuéntanos quién eres</div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nombre Completo</label>
+                <input type="text" class="form-control" id="nombre" placeholder="Ej. Gerard Sieveres">
+            </div>
+            <div class="row g-3">
+                <div class="col-6">
+                    <label class="form-label">Fecha de Nacimiento</label>
+                    <input type="date" class="form-control" id="fechaNacimiento">
+                </div>
+                <div class="col-6">
+                    <label class="form-label">Sexo</label>
+                    <select class="form-select" id="sexo">
+                        <option value="M">Masculino</option>
+                        <option value="F">Femenino</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-3">
+                <label class="form-label">Grupo Sanguíneo</label>
+                <select class="form-select" id="grupo">
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="Desconocido">Desconocido</option>
+                </select>
+            </div>
+            <div class="nav-buttons">
+                <span></span>
+                <button class="btn-primary" onclick="nextStep()">Continuar <i class="bi bi-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- ETAPA 2 -->
+        <div class="card-step" id="step2">
+            <div class="step-header">
+                <div class="step-icon"><i class="bi bi-heart-pulse"></i></div>
+                <div>
+                    <div class="step-title">Evaluación Física</div>
+                    <div class="step-subtitle">Tu estado general</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-6">
+                    <label class="form-label">Peso (kg)</label>
+                    <input type="number" class="form-control" id="peso" placeholder="70">
+                </div>
+                <div class="col-6">
+                    <label class="form-label">Altura (cm)</label>
+                    <input type="number" class="form-control" id="altura" placeholder="170">
+                </div>
+            </div>
+            <div class="mt-3">
+                <label class="form-label">Nivel de Energía (1-10)</label>
+                <input type="range" class="form-range" min="1" max="10" step="1" id="energia" value="5">
+                <div class="d-flex justify-content-between"><small>Baja</small><small>Alta</small></div>
+            </div>
+            <div class="mt-3">
+                <label class="form-label">Digestión</label>
+                <select class="form-select" id="digestion">
+                    <option value="Normal">Normal</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Mala">Mala</option>
+                </select>
+            </div>
+            <div class="mt-3">
+                <label class="form-label">Calidad del Sueño</label>
+                <select class="form-select" id="sueno">
+                    <option value="Bueno">Bueno</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Malo">Malo</option>
+                </select>
+            </div>
+            <div class="mt-3">
+                <label class="form-label">¿Sientes dolor frecuente?</label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="dolor" id="dolorNo" value="No" checked>
+                    <label class="form-check-label" for="dolorNo">No</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="dolor" id="dolorSi" value="Si">
+                    <label class="form-check-label" for="dolorSi">Sí</label>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-outline" onclick="prevStep()"><i class="bi bi-arrow-left"></i> Atrás</button>
+                <button class="btn-primary" onclick="nextStep()">Continuar <i class="bi bi-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- ETAPA 3 -->
+        <div class="card-step" id="step3">
+            <div class="step-header">
+                <div class="step-icon"><i class="bi bi-activity"></i></div>
+                <div>
+                    <div class="step-title">Síntomas Específicos</div>
+                    <div class="step-subtitle">Marca los que presentes</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sintGases">
+                        <label class="form-check-label" for="sintGases">Gases</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sintFatiga">
+                        <label class="form-check-label" for="sintFatiga">Fatiga crónica</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sintInsomnio">
+                        <label class="form-check-label" for="sintInsomnio">Insomnio</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sintArticular">
+                        <label class="form-check-label" for="sintArticular">Dolor articular</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sintTos">
+                        <label class="form-check-label" for="sintTos">Tos</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sintEstrenimiento">
+                        <label class="form-check-label" for="sintEstrenimiento">Estreñimiento</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sintHinchazon">
+                        <label class="form-check-label" for="sintHinchazon">Hinchazón</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sintDolorCabeza">
+                        <label class="form-check-label" for="sintDolorCabeza">Dolor de cabeza</label>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-outline" onclick="prevStep()"><i class="bi bi-arrow-left"></i> Atrás</button>
+                <button class="btn-primary" onclick="nextStep()">Continuar <i class="bi bi-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- ETAPA 4 -->
+        <div class="card-step" id="step4">
+            <div class="step-header">
+                <div class="step-icon"><i class="bi bi-cup-hot"></i></div>
+                <div>
+                    <div class="step-title">Estilo de Vida</div>
+                    <div class="step-subtitle">Tus hábitos diarios</div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">¿Cuál es tu dieta actual?</label>
+                <select class="form-select" id="dieta">
+                    <option value="Vegana">Vegana</option>
+                    <option value="Vegetariana">Vegetariana</option>
+                    <option value="Omnívora">Omnívora</option>
+                    <option value="Otra">Otra</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">¿Consumes café o té negro a diario?</label>
+                <select class="form-select" id="cafe">
+                    <option value="Si">Sí</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">¿Practicas meditación?</label>
+                <select class="form-select" id="meditacion">
+                    <option value="Si">Sí</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">¿Sufres de estrés frecuente?</label>
+                <select class="form-select" id="estres">
+                    <option value="Si">Sí</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">¿Has practicado ayuno antes?</label>
+                <select class="form-select" id="ayuno">
+                    <option value="Si">Sí</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-outline" onclick="prevStep()"><i class="bi bi-arrow-left"></i> Atrás</button>
+                <button class="btn-primary" onclick="nextStep()">Continuar <i class="bi bi-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- ETAPA 5 -->
+        <div class="card-step" id="step5">
+            <div class="step-header">
+                <div class="step-icon"><i class="bi bi-clipboard2-pulse"></i></div>
+                <div>
+                    <div class="step-title">Resultados de Laboratorio</div>
+                    <div class="step-subtitle">Opcional · nos ayuda a afinar el análisis</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="lab-item">
+                        <label>Hemoglobina (g/dL)</label>
+                        <input type="number" step="0.1" class="form-control" id="labHemoglobina">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="lab-item">
+                        <label>Glucosa (mg/dL)</label>
+                        <input type="number" step="0.1" class="form-control" id="labGlucosa">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="lab-item">
+                        <label>Colesterol total (mg/dL)</label>
+                        <input type="number" step="0.1" class="form-control" id="labColesterol">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="lab-item">
+                        <label>TSH (mIU/L)</label>
+                        <input type="number" step="0.01" class="form-control" id="labTSH">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="lab-item">
+                        <label>Vitamina D (ng/mL)</label>
+                        <input type="number" step="0.1" class="form-control" id="labVitaminaD">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="lab-item">
+                        <label>Vitamina B12 (pg/mL)</label>
+                        <input type="number" step="0.1" class="form-control" id="labB12">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="lab-item">
+                        <label>Magnesio (mg/dL)</label>
+                        <input type="number" step="0.01" class="form-control" id="labMagnesio">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="lab-item">
+                        <label>PCR (mg/L)</label>
+                        <input type="number" step="0.1" class="form-control" id="labPCR">
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 form-check">
+                <input class="form-check-input" type="checkbox" id="noLabData">
+                <label class="form-check-label" for="noLabData">No tengo datos de laboratorio</label>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-outline" onclick="prevStep()"><i class="bi bi-arrow-left"></i> Atrás</button>
+                <button class="btn-primary" onclick="generateReport()"><i class="bi bi-search"></i> Generar Informe</button>
+            </div>
+        </div>
+
+        <!-- RESULTADOS -->
+        <div class="result-card" id="resultCard">
+            <div class="result-head">
+                <i class="bi bi-stars result-icon"></i>
+                <div>
+                    <div class="result-title">Tu Análisis Bio-energético</div>
+                    <div class="result-subtitle">Basado en tu respuesta y la sabiduría Sattvica</div>
+                </div>
+            </div>
+            <div id="resultContent"></div>
+
+            <!-- BLOQUE DE CONVERSIÓN (ACTUALIZADO) -->
+            <div class="cta-container" id="ctaBlock" style="display:none;">
+                <h4><i class="bi bi-stars"></i> Tu camino hacia el bienestar continúa</h4>
+                <p id="mensajePersonalizado"></p>
+                <a href="https://naturiapp.vercel.app/" target="_blank" class="btn-suscripcion">
+                    <i class="bi bi-box-arrow-up-right"></i> Activa tu membresía Naturi
+                </a>
+                <a href="https://naturiapp.vercel.app/libro" target="_blank" class="btn-libro">
+                    <i class="bi bi-book"></i> Compra el libro "INICIADO" y sus recetarios
+                </a>
+                <a href="https://naturiapp.vercel.app/cursos" target="_blank" class="btn-cursos">
+                    <i class="bi bi-mortarboard"></i> Accede a los cursos de Nutrición Vital
+                </a>
+            </div>
+
+            <button class="btn-restart" onclick="location.reload()">Realizar Nuevo Análisis</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE LÓGICA -->
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        function showStep(step) {
+            document.querySelectorAll('.card-step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            const progress = (step / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            currentStep = step;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep() {
+            if (currentStep === 1) {
+                const nombre = document.getElementById('nombre').value.trim();
+                const fecha = document.getElementById('fechaNacimiento').value;
+                if (!nombre || !fecha) {
+                    alert('Por favor completa tu nombre y fecha de nacimiento');
+                    return;
+                }
+            }
+            if (currentStep < totalSteps) {
+                showStep(currentStep + 1);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        document.getElementById('noLabData').addEventListener('change', function() {
+            const inputs = document.querySelectorAll('#step5 .lab-item input');
+            inputs.forEach(input => input.disabled = this.checked);
+        });
+
+        function generateReport() {
+            // Recopilar datos
+            const nombre = document.getElementById('nombre').value;
+            const peso = document.getElementById('peso').value;
+            const altura = document.getElementById('altura').value;
+            const energia = document.getElementById('energia').value;
+            const digestion = document.getElementById('digestion').value;
+            const sueno = document.getElementById('sueno').value;
+            const dolor = document.querySelector('input[name="dolor"]:checked').value;
+            const sintomas = {
+                gases: document.getElementById('sintGases').checked,
+                fatiga: document.getElementById('sintFatiga').checked,
+                insomnio: document.getElementById('sintInsomnio').checked,
+                articular: document.getElementById('sintArticular').checked,
+                tos: document.getElementById('sintTos').checked,
+                estrenimiento: document.getElementById('sintEstrenimiento').checked,
+                hinchazon: document.getElementById('sintHinchazon').checked,
+                dolorCabeza: document.getElementById('sintDolorCabeza').checked
+            };
+            const dieta = document.getElementById('dieta').value;
+            const cafe = document.getElementById('cafe').value;
+            const meditacion = document.getElementById('meditacion').value;
+            const estres = document.getElementById('estres').value;
+            const ayuno = document.getElementById('ayuno').value;
+            const noLab = document.getElementById('noLabData').checked;
+            const lab = {
+                hemoglobina: noLab ? null : document.getElementById('labHemoglobina').value,
+                glucosa: noLab ? null : document.getElementById('labGlucosa').value,
+                colesterol: noLab ? null : document.getElementById('labColesterol').value,
+                tsh: noLab ? null : document.getElementById('labTSH').value,
+                vitaminaD: noLab ? null : document.getElementById('labVitaminaD').value,
+                b12: noLab ? null : document.getElementById('labB12').value,
+                magnesio: noLab ? null : document.getElementById('labMagnesio').value,
+                pcr: noLab ? null : document.getElementById('labPCR').value
+            };
+
+            // Generar alertas
+            let alertas = [];
+            let mensajePersonalizado = "Te recomendamos explorar los recursos de Naturi para profundizar en tu bienestar.";
+
+            if (sintomas.gases || sintomas.hinchazon) {
+                alertas.push({ org: 'Sistema Digestivo', val: 'Desequilibrio en el Agni (fuego digestivo)', sugerencia: 'Capítulo 9 del libro INICIADO. Infusión de jengibre y cardamomo.' });
+                mensajePersonalizado = "Tu análisis indica un desequilibrio en tu fuego digestivo. El libro INICIADO te guiará con el Capítulo 9 para restaurar tu digestión de forma natural.";
+            }
+            if (sintomas.fatiga || energia <= 4) {
+                alertas.push({ org: 'Sistema Nervioso', val: 'Baja energía vital (Ojas)', sugerencia: 'Capítulo 2 y 3. Aumenta magnesio y vitamina B12. Prueba la receta REC015 (Sopa antiinflamatoria).' });
+                mensajePersonalizado = "Tu análisis indica baja energía vital. Te recomendamos el curso 'Adaptógenos y Vitalidad' para recuperar tu Ojas y sentirte pleno de nuevo.";
+            }
+            if (sintomas.insomnio || sueno === 'Malo') {
+                alertas.push({ org: 'Sistema Nervioso Central', val: 'Desequilibrio en el eje del sueño', sugerencia: 'Capítulo 6 (Ashwagandha) y Capítulo 13. Toma leche tibia con cúrcuma antes de dormir.' });
+                mensajePersonalizado = "Tu descanso está comprometido. El curso de 'Nutrición para el Sueño' te enseñará a preparar tu templo para un descanso profundo.";
+            }
+            if (sintomas.articular) {
+                alertas.push({ org: 'Sistema Musculoesquelético', val: 'Posible inflamación articular', sugerencia: 'Capítulo 7 (inflamación). Cúrcuma con pimienta negra y omega-3.' });
+                mensajePersonalizado = "Tu análisis sugiere inflamación articular. Aprende a combatirla con el Capítulo 7 y las recetas antiinflamatorias de Naturi.";
+            }
+            if (sintomas.tos) {
+                alertas.push({ org: 'Vías Respiratorias', val: 'Posible carga de patógenos', sugerencia: 'Capítulo 4 (botiquín natural). Infusión de jengibre, miel y limón.' });
+                mensajePersonalizado = "Tu sistema respiratorio pide apoyo. El recetario Naturi incluye remedios naturales que fortalecen tus defensas.";
+            }
+            if (sintomas.estrenimiento) {
+                alertas.push({ org: 'Intestino Grueso', val: 'Tránsito lento', sugerencia: 'Capítulo 9. Aumenta fibra soluble (avena) y agua con sal rosa.' });
+                mensajePersonalizado = "Tu tránsito necesita impulso. El libro INICIADO te mostrará cómo la fibra y la hidratación adecuada restauran tu equilibrio.";
+            }
+            if (sintomas.dolorCabeza) {
+                alertas.push({ org: 'Sistema Circulatorio', val: 'Posible tensión', sugerencia: 'Respiración Ujjayi (Capítulo 0.1) y magnesio.' });
+                mensajePersonalizado = "La tensión acumulada afecta tu claridad. Nuestros cursos de meditación y respiración te ayudarán a liberarla.";
+            }
+            if (estres === 'Si') {
+                alertas.push({ org: 'Eje HPA (Suprarrenales)', val: 'Cortisol elevado', sugerencia: 'Capítulo 6 (adaptógenos como Ashwagandha) y prácticas de meditación Surat Shad Yoga.' });
+                mensajePersonalizado = "El estrés crónico agota tus reservas. El curso de 'Manejo del Estrés' con adaptógenos es ideal para ti.";
+            }
+            if (cafe === 'Si') {
+                alertas.push({ org: 'Sistema Nervioso', val: 'Sobreestimulación por cafeína', sugerencia: 'Reduce café y prueba Chai medicinal con L-Teanina (Capítulo 12).' });
+                mensajePersonalizado = "Tu sistema nervioso está sobreestimulado. El libro INICIADO te enseña a reemplazar el café por Chai medicinal.";
+            }
+
+            // Datos de laboratorio
+            if (!noLab) {
+                if (lab.hemoglobina && parseFloat(lab.hemoglobina) < 12) {
+                    alertas.push({ org: 'Sangre (Hemoglobina)', val: 'Posible anemia', sugerencia: 'Capítulo 3 (Hierro). Lentejas con limón y lácteos éticos.' });
+                    mensajePersonalizado = "Tus niveles de hierro requieren atención. El curso de 'Nutrición Vital' te enseñará a combinarlos correctamente.";
+                }
+                if (lab.glucosa && parseFloat(lab.glucosa) > 100) {
+                    alertas.push({ org: 'Páncreas (Glucosa)', val: 'Resistencia a la insulina', sugerencia: 'Capítulo 2 (canela, carbohidratos complejos) y ayuno consciente.' });
+                    mensajePersonalizado = "Tu glucosa está en alerta. El protocolo de ayuno de INICIADO es perfecto para ti.";
+                }
+                if (lab.tsh && (parseFloat(lab.tsh) > 4.5 || parseFloat(lab.tsh) < 0.4)) {
+                    alertas.push({ org: 'Glándula Tiroides', val: 'Desequilibrio tiroideo', sugerencia: 'Capítulo 5 (kelp, yodo) y Capítulo 10 (salud reproductiva).' });
+                    mensajePersonalizado = "Tu tiroides necesita apoyo. El Capítulo 5 sobre algas te dará las claves para tu metabolismo.";
+                }
+                if (lab.b12 && parseFloat(lab.b12) < 200) {
+                    alertas.push({ org: 'Sistema Nervioso (B12)', val: 'Deficiencia de B12', sugerencia: 'Capítulo 3 y 19. Consume lácteos éticos y suplemento B12 metilada.' });
+                    mensajePersonalizado = "La vitamina B12 es clave para tu energía. Nuestro plan de suplementación inteligente te ayudará.";
+                }
+                if (lab.vitaminaD && parseFloat(lab.vitaminaD) < 30) {
+                    alertas.push({ org: 'Sistema Inmune (Vitamina D)', val: 'Deficiencia de vitamina D', sugerencia: 'Exposición solar y Capítulo 3 (vitaminas liposolubles).' });
+                    mensajePersonalizado = "Tu inmunidad necesita vitamina D. El curso de 'Nutrición Inmunológica' es ideal para ti.";
+                }
+            }
+
+            if (alertas.length === 0) {
+                alertas.push({ org: 'Todo el organismo', val: 'Estado general equilibrado', sugerencia: 'Felicidades, tu templo está en armonía. Sigue las prácticas Sattvicas de Naturi.' });
+                mensajePersonalizado = "¡Tu cuerpo está en equilibrio! Aún así, profundizar en la sabiduría Sattvica te permitirá mantenerlo. Únete a la comunidad.";
+            }
+
+            // Construir HTML de alertas
+            let html = '';
+            alertas.forEach(a => {
+                html += `
+                    <div class="alert-item">
+                        <div class="org"><i class="bi bi-exclamation-triangle"></i> ${a.org}</div>
+                        <div class="val">${a.val}</div>
+                        <div class="val mt-1"><strong><i class="bi bi-book"></i> ${a.sugerencia}</strong></div>
+                    </div>`;
+            });
+
+            document.getElementById('resultContent').innerHTML = html;
+
+            // Mostrar CTA y mensaje personalizado
+            document.getElementById('mensajePersonalizado').innerText = mensajePersonalizado;
+            document.getElementById('ctaBlock').style.display = 'block';
+
+            // Mostrar resultados y ocultar pasos
+            document.querySelectorAll('.card-step').forEach(el => el.classList.remove('active'));
+            document.getElementById('resultCard').classList.add('active');
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.hero-banner').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Inicializar
+        showStep(1);
+    </script>
+</body>
+</html>
